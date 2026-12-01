@@ -39,13 +39,26 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: deepSeek('deepseek-flash'),
-    system: '你是一个简洁的中文助手，回答尽量三句话以内；',
+    // ★ Day 48 定稿：system 管「哪片区域算答案」（位置 0），temperature 管「在区域里怎么挑」。
+    //   以前这句是"回答尽量三句话以内" —— 答案空间在出题时就被砍掉了，温度调到多少都白搭。
+    //   实测（day48-boundary）：同样 temp 1.2，带这句三次全是 3 句 / 138–163 字；
+    //   去掉之后 14–24 句 / 1728–2406 字，输出 token 差 10 倍以上。
+    system:
+      '你是 wqd-ai 的中文助手。直接回答问题，不要客套开场，不要重复我的问题；' +
+      '长度按需要来，能一句话说清就一句话，需要展开就分点讲清楚；' +
+      '不确定的地方直接说不确定，不要编。',
     messages: await convertToModelMessages(messages),
+
+    // ★ 1.2 的依据（W7 实验，不是拍脑袋）：
+    //   名字重合度 0.51 < 0.67 < 1.80、名字种数 34 > 29 > 15，长尾词只在这一档浮出来；
+    //   收敛任务 6 次（temp 0 / 1.2 各 3 次）没漏项、没编造，只差一个空格。
+    temperature: 1.2,
 
     // 关掉思考模式（DeepSeek 默认是 enabled）
     // 好处：① 不再烧 reasoning token（按输出价算，很贵）
     //       ② 正文立刻开始吐，不用先干等一段"看不见的推理"
-    //       ③ temperature / topP 才生效（开着 thinking 时这两个参数无效）
+    //       ③ 才轮得到 temperature 说话（开着 thinking 时 temperature 无效）
+    //          top_p 不用管：deepseek-flash 非思考模式恒 1.0，传了也被忽略（官方文档写明）
     providerOptions: {
       deepseek: { thinking: { type: 'disabled' } },
     },

@@ -1,0 +1,1 @@
+{"temp":0,"run":1,"prompt":"给一家郑州的烩面馆起 5 个店名。只输出名字，一行一个，不要编号，不要解释。","output":"豫满香烩面馆\n中原一碗香\n郑味轩烩面\n黄河人家烩面\n老郑州烩面馆","emptyOutput":false,"hasReasoning":false,"finishReason":"stop","outputTokens":31,"promptTokens":33,"ms":1019,"at":"2026-11-30T08:06:45.563Z"}
