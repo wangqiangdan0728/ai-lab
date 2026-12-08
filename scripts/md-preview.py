@@ -5,6 +5,7 @@
 只支持这个项目用到的语法：标题、段落、引用、表格、图片、代码块、**粗体**、`行内代码`、原始 HTML。
 """
 import io
+import os
 import re
 import sys
 
@@ -132,6 +133,24 @@ def convert(md):
     return '\n'.join(out)
 
 
+def embed_images(html, root):
+    """把 <img src="..."> 换成 base64 内嵌，双击打开也不怕路径不对。"""
+    import base64
+    import mimetypes
+    import os
+
+    def repl(m):
+        src = m.group(1)
+        path = os.path.join(root, src)
+        if not os.path.exists(path):
+            return m.group(0)
+        mime = mimetypes.guess_type(path)[0] or 'image/png'
+        data = base64.b64encode(open(path, 'rb').read()).decode('ascii')
+        return 'src="data:%s;base64,%s"' % (mime, data)
+
+    return re.sub(r'src="([^"]+)"', repl, html)
+
+
 TPL = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -190,6 +209,9 @@ def main():
             title = line[2:].strip()
             break
     html = TPL.replace('__TITLE__', esc(title)).replace('__BODY__', convert(md))
+    if '--embed' in sys.argv:
+        root = os.path.dirname(os.path.abspath(dst))
+        html = embed_images(html, root)
     io.open(dst, 'w', encoding='utf-8').write(html)
     print('wrote', dst)
 
