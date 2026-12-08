@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="560" viewBox="0 0 700 560" font-family="'PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif">
+  <rect width="700" height="560" fill="#ffffff"/>
+
+  <!-- 输入 -->
+  <rect x="40" y="30" width="418" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="66" y="80" font-size="29" fill="#0f172a">你好，世界！</text>
+
+  <!-- 箭头 1 -->
+  <line x1="238" y1="122" x2="238" y2="160" stroke="#334155" stroke-width="2"/>
+  <path d="M238 170 L232 156 L244 156 Z" fill="#334155"/>
+  <text x="252" y="150" font-size="16" fill="#b45309">① 切</text>
+
+  <!-- token 行 -->
+  <g fill="#fff7ed" stroke="#ea580c" stroke-width="2">
+    <rect x="40"  y="184" width="56" height="56" rx="6"/>
+    <rect x="108" y="184" width="56" height="56" rx="6"/>
+    <rect x="176" y="184" width="56" height="56" rx="6"/>
+    <rect x="244" y="184" width="56" height="56" rx="6"/>
+    <rect x="312" y="184" width="56" height="56" rx="6"/>
+    <rect x="380" y="184" width="56" height="56" rx="6"/>
+  </g>
+  <g font-size="26" fill="#0f172a" text-anchor="middle">
+    <text x="68"  y="222">你</text>
+    <text x="136" y="222">好</text>
+    <text x="204" y="222">，</text>
+    <text x="272" y="222">世</text>
+    <text x="340" y="222">界</text>
+    <text x="408" y="222">！</text>
+  </g>
+
+  <!-- 区间标注 -->
+  <line x1="40" y1="262" x2="436" y2="262" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="40" y1="262" x2="40" y2="268" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="436" y1="262" x2="436" y2="268" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="294" font-size="16" fill="#475569">6 个 token（示意，中文怎么切取决于词表）</text>
+
+  <!-- 箭头 2 -->
+  <line x1="238" y1="318" x2="238" y2="356" stroke="#334155" stroke-width="2"/>
+  <path d="M238 366 L232 352 L244 352 Z" fill="#334155"/>
+  <text x="252" y="346" font-size="16" fill="#b45309">② 换成 id，再拿 id 去表里取一行数</text>
+
+  <!-- 向量行 -->
+  <g fill="#eff6ff" stroke="#2563eb" stroke-width="2">
+    <rect x="40"  y="384" width="186" height="88" rx="8"/>
+    <rect x="250" y="384" width="186" height="88" rx="8"/>
+    <rect x="460" y="384" width="186" height="88" rx="8"/>
+  </g>
+  <g font-family="'SF Mono',Menlo,monospace" font-size="16" fill="#1e3a8a">
+    <text x="58"  y="420">0.93, 0.86,</text>
+    <text x="58"  y="446">0.02, 0.44 …</text>
+    <text x="268" y="420">0.95, 0.25,</text>
+    <text x="268" y="446">0.11, 0.71 …</text>
+    <text x="478" y="420">0.31, 0.87,</text>
+    <text x="478" y="446">0.44, 0.07 …</text>
+  </g>
+  <text x="350" y="512" font-size="16" fill="#64748b" text-anchor="middle">一个 token 对应一行数：几百到几千个小数</text>
+  <text x="350" y="538" font-size="16" fill="#64748b" text-anchor="middle">模型从头到尾只会做加、乘、比大小</text>
+</svg>
