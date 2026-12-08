@@ -35,6 +35,18 @@
   details { margin: 24px 0; font-size: 15px; color: #6b675e; }
   summary { cursor: pointer; color: #8a867c; }
   strong { font-weight: 600; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  @media (max-width: 640px) {
+    body { padding: 28px 16px 90px; font: 16px/1.9 -apple-system, "PingFang SC", sans-serif; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; margin: 40px 0 12px; padding-top: 18px; }
+    blockquote { font-size: 14.5px; padding: 10px 14px; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 8px; }
+    figure { margin: 24px 0; }
+    pre { font-size: 12.5px; padding: 12px; }
+  }
 </style>
 </head>
 <body><main>
@@ -89,7 +101,7 @@
 <p>停止不是一件事，是三件事。浏览器不再读，HTTP 连接断开，上游那个请求停下——三层各自断各自的。</p>
 <p>把它们串起来的是一个信号。<code>req.signal</code> 就是那个转接头：它把"客户端断开"这个事实转达给上游。不接，上游就收不到通知，它以为你还在听，会一路算到自然结束，钱照烧。</p>
 <p>我试过：把 <code>app/api/chat/route.ts:67</code> 那行 <code>abortSignal: req.signal</code> 注释掉，再按一次停止——终端什么都没打印。</p>
-<table><thead><tr><th>你做了什么</th><th>接上那一行</th><th>注释掉那一行</th></tr></thead><tbody><tr><td>按停止</td><td>收到中止</td><td><strong>什么都没收到</strong></td></tr><tr><td>刷新页面</td><td>收到中止</td><td>—</td></tr></tbody></table>
+<div class="table-scroll"><table><thead><tr><th>你做了什么</th><th>接上那一行</th><th>注释掉那一行</th></tr></thead><tbody><tr><td>按停止</td><td>收到中止</td><td><strong>什么都没收到</strong></td></tr><tr><td>刷新页面</td><td>收到中止</td><td>—</td></tr></tbody></table></div>
 <p>我把笔记本合上，走进电梯。它还在那边一个字一个字地算——一条没关上的连接，一个没人看的屏幕。</p>
 <p>这跟按停止不是一回事。按停止，你做了个动作；合上盖子，你什么都没做。可连接就是这么断的：标签页睡着了、网掉了、人走了。</p>
 <p>断开是一个事实，接不接是那一行代码。有按钮的中断，你至少知道自己在停；没有按钮的中断，你根本不知道刚才发生过什么——回来的时候，屏幕上可能是多了一段你没看完的话，也可能什么都没有。</p>
@@ -104,7 +116,7 @@
 <p>所以存的是你，不是它。模型没有记忆——你以为它记得上文，其实是你的代码每次把整段历史又塞给它一遍。它能接上话，是因为你一直在递材料。</p>
 <p>那问题就变成了递什么。一条路是把整段历史都塞回去；另一条路是先用自己的资料捞出相关的几段再塞。后者叫 RAG，它是挂在模型外面的系统：文档一个字都不进模型，每次现捞，用完就扔。</p>
 <p>还有第三条路，也是很多人第一反应会想到的：把资料整批交回去，让模型再训练一遍，把这些内容压进参数里。那叫微调。它和 RAG 经常被混成同一件事，可它们动的地方根本不一样——一个改模型，一个不改。</p>
-<table><thead><tr><th></th><th>我现在的 <code>/chat</code></th><th>RAG</th></tr></thead><tbody><tr><td>里头是什么</td><td>训练时压进参数里的东西</td><td>我自己的资料，原封不动</td></tr><tr><td>谁把它塞进去</td><td>训练的时候就压好了</td><td>每次提问现捞几段塞进 prompt</td></tr><tr><td>会不会编</td><td>会</td><td>抄的是原文，但抄哪段也靠猜</td></tr></tbody></table>
+<div class="table-scroll"><table><thead><tr><th></th><th>我现在的 <code>/chat</code></th><th>RAG</th></tr></thead><tbody><tr><td>里头是什么</td><td>训练时压进参数里的东西</td><td>我自己的资料，原封不动</td></tr><tr><td>谁把它塞进去</td><td>训练的时候就压好了</td><td>每次提问现捞几段塞进 prompt</td></tr><tr><td>会不会编</td><td>会</td><td>抄的是原文，但抄哪段也靠猜</td></tr></tbody></table></div>
 <p>所以它俩不是一件事：<strong>进权重的叫微调，进 prompt 的叫 RAG。</strong></p>
 <p>我原先以为它在书架上按相似度翻最近的几页。可我问它「今天几号」，它答「我不知道当前是哪一天」——是翻不到吗？不是。它是一步一步在猜下一个词，猜不到，就照 system 那句老实交代。</p>
 <p>它更像一个读完了所有书、现在合上书跟你聊的人：哪一页记不清了，但话能顺畅往下走。<strong>流畅和准确，是两回事。</strong></p>

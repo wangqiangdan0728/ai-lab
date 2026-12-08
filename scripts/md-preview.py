@@ -66,7 +66,7 @@ def convert(md):
             for r in rows:
                 html.append('<tr>' + ''.join('<td>' + inline(c) + '</td>' for c in r) + '</tr>')
             html.append('</tbody></table>')
-            out.append(''.join(html))
+            out.append('<div class="table-scroll">' + ''.join(html) + '</div>')
             continue
 
         # 图片单独成行 → figure
@@ -188,6 +188,18 @@ TPL = """<!doctype html>
   details { margin: 24px 0; font-size: 15px; color: #6b675e; }
   summary { cursor: pointer; color: #8a867c; }
   strong { font-weight: 600; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  @media (max-width: 640px) {
+    body { padding: 28px 16px 90px; font: 16px/1.9 -apple-system, "PingFang SC", sans-serif; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; margin: 40px 0 12px; padding-top: 18px; }
+    blockquote { font-size: 14.5px; padding: 10px 14px; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 8px; }
+    figure { margin: 24px 0; }
+    pre { font-size: 12.5px; padding: 12px; }
+  }
 </style>
 </head>
 <body><main>
