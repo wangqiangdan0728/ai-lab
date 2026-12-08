@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" font-family="'PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif">
+  <rect width="800" height="640" fill="#ffffff"/>
+
+  <!-- 输入 -->
+  <rect x="40" y="24" width="470" height="112" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="56" font-size="15" fill="#0f172a" font-family="'SF Mono',Menlo,monospace">messages = [</text>
+  <text x="80" y="82" font-size="14" fill="#475569" font-family="'SF Mono',Menlo,monospace">{ role: "system",  content: "…" },</text>
+  <text x="80" y="108" font-size="14" fill="#475569" font-family="'SF Mono',Menlo,monospace">{ role: "user",    content: "帮我查…" },</text>
+  <text x="60" y="128" font-size="15" fill="#0f172a" font-family="'SF Mono',Menlo,monospace">]</text>
+
+  <rect x="530" y="40" width="230" height="46" rx="8" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="645" y="69" font-size="14" fill="#92400e" text-anchor="middle">整段一次算完 ＝ prefill</text>
+  <text x="645" y="106" font-size="13" fill="#94a3b8" text-anchor="middle">这一遍最贵，因为要算所有位置</text>
+
+  <!-- 箭头 -->
+  <line x1="275" y1="142" x2="275" y2="172" stroke="#334155" stroke-width="2"/>
+  <path d="M275 182 L269 168 L281 168 Z" fill="#334155"/>
+
+  <!-- 循环框 -->
+  <rect x="40" y="190" width="720" height="286" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="64" y="222" font-size="15" fill="#1e3a8a">一轮回答，就是一个循环：</text>
+
+  <g font-size="15.5" fill="#0f172a">
+    <text x="64" y="262">① 算一次：只算新增的这一个词</text>
+    <text x="88" y="290" font-size="13.5" fill="#64748b">前面各层已经算过的 k / v 直接从缓存里取，不重算</text>
+
+    <text x="64" y="326">② 得到一张「下一个词是谁」的概率表</text>
+
+    <text x="64" y="360">③ 挑一个（温度 = 0，就是分数最高的那个）</text>
+
+    <text x="64" y="394">④ 把它接到末尾，回到 ①</text>
+
+    <text x="64" y="436" font-size="13.5" fill="#b45309">一直到它吐出「结束」标记，这一轮才算完</text>
+  </g>
+
+  <!-- 循环回箭头 -->
+  <path d="M700 262 C 760 300, 760 370, 700 392" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M700 392 L708 380 L692 382 Z" fill="#2563eb"/>
+
+  <!-- 箭头 -->
+  <line x1="400" y1="478" x2="400" y2="508" stroke="#334155" stroke-width="2"/>
+  <path d="M400 518 L394 504 L406 504 Z" fill="#334155"/>
+
+  <!-- 输出 -->
+  <rect x="150" y="528" width="500" height="64" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="400" y="568" font-size="20" fill="#0f172a" text-anchor="middle">助手：好的，我帮你查一下…</text>
+
+  <text x="400" y="618" font-size="14" fill="#64748b" text-anchor="middle">这一轮的所有词，都在同一个请求里算出来；下一轮对话才把整段 messages 重新发一遍</text>
+</svg>
