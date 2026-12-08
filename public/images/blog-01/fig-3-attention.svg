@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600" font-family="'PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif">
+  <rect width="820" height="600" fill="#ffffff"/>
+
+  <!-- ============ 左：苹果真好吃 ============ -->
+  <rect x="30" y="24" width="368" height="452" rx="12" fill="#fffdf7" stroke="#e2c9a0" stroke-width="1.5"/>
+  <text x="214" y="60" font-size="19" fill="#7c2d12" text-anchor="middle">苹果真好吃</text>
+
+  <g fill="#fff7ed" stroke="#ea580c" stroke-width="1.6">
+    <rect x="136" y="78" width="50" height="50" rx="6"/>
+    <rect x="196" y="78" width="50" height="50" rx="6"/>
+    <rect x="256" y="78" width="50" height="50" rx="6"/>
+  </g>
+  <g font-size="19" fill="#0f172a" text-anchor="middle">
+    <text x="161" y="110">苹果</text>
+    <text x="221" y="110">真</text>
+    <text x="281" y="110">好吃</text>
+  </g>
+  <g font-size="11" fill="#94a3b8" text-anchor="middle" font-family="'SF Mono',Menlo,monospace">
+    <text x="161" y="146">q k v</text>
+    <text x="221" y="146">q k v</text>
+    <text x="281" y="146">q k v</text>
+  </g>
+
+  <text x="214" y="180" font-size="13" fill="#78716c" text-anchor="middle">「苹果」的 q 和每个词的 k 打分</text>
+
+  <!-- 权重条 -->
+  <g>
+    <rect x="56" y="196" width="154" height="28" fill="#fb923c"/>
+    <rect x="210" y="196" width="88" height="28" fill="#fdba74"/>
+    <rect x="298" y="196" width="72" height="28" fill="#fed7aa"/>
+  </g>
+  <g font-size="12" fill="#7c2d12" text-anchor="middle">
+    <text x="133" y="215">好吃 0.70</text>
+    <text x="254" y="215">真 0.20</text>
+    <text x="334" y="215">自己 0.10</text>
+  </g>
+  <text x="214" y="248" font-size="12" fill="#94a3b8" text-anchor="middle">softmax 之后加起来是 100%（数字示意）</text>
+
+  <line x1="214" y1="262" x2="214" y2="292" stroke="#334155" stroke-width="2"/>
+  <path d="M214 302 L208 288 L220 288 Z" fill="#334155"/>
+
+  <rect x="56" y="312" width="316" height="96" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="214" y="342" font-size="13" fill="#9a3412" text-anchor="middle">按权重把各词的 v 加起来</text>
+  <text x="214" y="368" font-size="16" fill="#7c2d12" text-anchor="middle">新的「苹果」</text>
+  <text x="214" y="392" font-size="13" fill="#78716c" text-anchor="middle">带上「能吃、香甜」的味道</text>
+
+  <!-- ============ 右：苹果发布了新手机 ============ -->
+  <rect x="422" y="24" width="368" height="452" rx="12" fill="#f8fbff" stroke="#a8c6e8" stroke-width="1.5"/>
+  <text x="606" y="60" font-size="19" fill="#1e3a8a" text-anchor="middle">苹果发布了新手机</text>
+
+  <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+    <rect x="446" y="78" width="42" height="42" rx="5"/>
+    <rect x="496" y="78" width="42" height="42" rx="5"/>
+    <rect x="546" y="78" width="42" height="42" rx="5"/>
+    <rect x="596" y="78" width="42" height="42" rx="5"/>
+    <rect x="646" y="78" width="42" height="42" rx="5"/>
+  </g>
+  <g font-size="15" fill="#0f172a" text-anchor="middle">
+    <text x="467" y="106">苹果</text>
+    <text x="517" y="106">发布</text>
+    <text x="567" y="106">了</text>
+    <text x="617" y="106">新</text>
+    <text x="667" y="106">手机</text>
+  </g>
+  <g font-size="10" fill="#94a3b8" text-anchor="middle" font-family="'SF Mono',Menlo,monospace">
+    <text x="467" y="136">qkv</text>
+    <text x="517" y="136">qkv</text>
+    <text x="567" y="136">qkv</text>
+    <text x="617" y="136">qkv</text>
+    <text x="667" y="136">qkv</text>
+  </g>
+
+  <text x="606" y="180" font-size="13" fill="#64748b" text-anchor="middle">「苹果」的 q 和每个词的 k 打分</text>
+
+  <g>
+    <rect x="438" y="196" width="152" height="28" fill="#60a5fa"/>
+    <rect x="590" y="196" width="104" height="28" fill="#93c5fd"/>
+    <rect x="694" y="196" width="52" height="28" fill="#bfdbfe"/>
+    <rect x="746" y="196" width="28" height="28" fill="#dbeafe"/>
+  </g>
+  <g font-size="11" fill="#1e3a8a" text-anchor="middle">
+    <text x="514" y="215">手机 0.45</text>
+    <text x="642" y="215">发布 0.30</text>
+    <text x="720" y="215">新 0.15</text>
+  </g>
+  <text x="606" y="248" font-size="12" fill="#94a3b8" text-anchor="middle">softmax 之后加起来是 100%（数字示意）</text>
+
+  <line x1="606" y1="262" x2="606" y2="292" stroke="#334155" stroke-width="2"/>
+  <path d="M606 302 L600 288 L612 288 Z" fill="#334155"/>
+
+  <rect x="438" y="312" width="316" height="96" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="606" y="342" font-size="13" fill="#1d4ed8" text-anchor="middle">按权重把各词的 v 加起来</text>
+  <text x="606" y="368" font-size="16" fill="#1e3a8a" text-anchor="middle">新的「苹果」</text>
+  <text x="606" y="392" font-size="13" fill="#64748b" text-anchor="middle">带上「公司、发布会」的味道</text>
+
+  <!-- 底部结论 -->
+  <text x="410" y="512" font-size="17" fill="#0f172a" text-anchor="middle">同一个词进门，两个不同的向量出门</text>
+  <text x="410" y="544" font-size="15" fill="#64748b" text-anchor="middle">模型不知道哪个是水果。是邻居把它的向量改写了。</text>
+</svg>
