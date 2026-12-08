@@ -13,7 +13,19 @@
 
 - 起点：写了 5 年 Vue 2，第一次碰 React Server Components、Next.js App Router 和 LLM API。
 - 目标：把「会调 API」变成「能交付一个 AI 产品」。
-- 进度：阶段一 W1–W6 已完成（Next.js 核心模型 → 手写流式 → AI SDK → 交互补全 → 公网部署 → 会话持久化 + 云端数据库）。
+- 进度：**阶段一 W1–W8 已完成**（Next.js 核心模型 → 手写流式 → AI SDK → 交互补全 → 公网部署 → 会话持久化 + 云端数据库 → 温度实验 + 会话归属 → 一篇讲透链路的博客）。
+
+---
+
+## 还能读的
+
+### 博客 · [`/blog`](https://www.wqd-ai.club/blog)
+
+一篇从「模型看到什么」写到「字怎么流到你屏幕上」的长文，六节：token → attention → 自回归 → 流式 → 中断 → 检索。
+
+**它不是转述结论，每一步都有我自己跑出来的证据**：温度实验 30 次采样、四格中断矩阵、注释掉 `abortSignal` 后的终端输出。
+
+![图：一句话进来，先被切成 token](/images/blog-01/fig-1-token.png)
 
 ---
 
@@ -204,6 +216,8 @@ node scripts/test-timeout.mjs      # 超时 + 指数退避（用假服务器逼�
 - [`docs/Day16-ChatCompletions-核心要点.md`](docs/Day16-ChatCompletions-核心要点.md) — Chat Completions 请求 / 响应结构、SSE 帧格式、`[DONE]`
 - [`docs/W3执行清单.md`](docs/W3执行清单.md) — 手写流式的逐日拆解与验收标准
 - [`docs/Day36-对话数据模型设计.md`](docs/Day36-对话数据模型设计.md) — 第一版设计错在哪、为什么 Conversation 和 Message 必须两张表
+- [`docs/blog-01-正文.md`](docs/blog-01-正文.md) — 博客 01 正文（六节定稿）+ 三张矢量图源文件在 `public/images/blog-01/`
+- [`docs/W7-温度实验报告.md`](docs/W7-温度实验报告.md) — 温度 0 / 0.7 / 1.2 各 10 次的完整数据与结论
 
 ---
 
