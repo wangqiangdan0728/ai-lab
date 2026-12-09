@@ -25,6 +25,15 @@ const weather = tool({
     return { city, weather: '晴', temperature: 18 };
   },
 });
+const countMyChats = tool({
+  description: '统计用户一共创建过多少个对话（会话数量）',
+  inputSchema: z.object({}),
+  execute: async () => {
+    const total = await prisma.conversation.count();
+    console.log('[tool] 真的执行了：countMyChats', total);
+    return { total };
+  },
+});
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -108,7 +117,7 @@ export async function POST(req: Request) {
       console.log('[chat] ❌ 出错', error);
     },
 
-    tools: { weather },
+    tools: { weather, countMyChats },
     stopWhen: stepCountIs(3), // ← 允许最多走 3 步
     onStepFinish: ({ toolCalls }) => {
       console.log('[tool] 模型申请调用：', JSON.stringify(toolCalls, null, 2));
