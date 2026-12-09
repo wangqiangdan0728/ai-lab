@@ -19,8 +19,10 @@ const weather = tool({
     city: z.string().describe('城市名，例如 郑州'),
   }),
   execute: async ({ city }) => {
-    console.log('[tool] 真的执行了：', city);
-    return { city, weather: '晴', temperature: 18 }; // 假数据，先跑通链路
+    // 目前是假数据，先跑通链路。
+    // 将来接真接口时，失败就 throw 一句「用户能听懂的话」——
+    // 那句 message 会原样进模型的眼睛，它会照着你的话对用户说。
+    return { city, weather: '晴', temperature: 18 };
   },
 });
 
