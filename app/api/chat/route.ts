@@ -6,15 +6,29 @@ import {
   createUIMessageStreamResponse,
   toUIMessageStream,
   type UIMessage,
+  tool,
+  stepCountIs,
 } from 'ai';
 import { deepSeek } from '@ai-sdk/deepseek';
+
+import { z } from 'zod';
+
+const weather = tool({
+  description: '查询某个城市的当前天气',
+  inputSchema: z.object({
+    city: z.string().describe('城市名，例如 郑州'),
+  }),
+  execute: async ({ city }) => {
+    console.log('[tool] 真的执行了：', city);
+    return { city, weather: '晴', temperature: 18 }; // 假数据，先跑通链路
+  },
+});
 
 export async function POST(req: Request) {
   const body = await req.json();
   const { messages, conversationId } = body;
   const lastUser = messages[messages.length - 1];
-  const userText =
-    lastUser.parts?.map((p: any) => p.text ?? '').join('') ?? '';
+  const userText = lastUser.parts?.map((p: any) => p.text ?? '').join('') ?? '';
 
   // ★ 是不是这条会话的第一句话？—— 必须「先数、再写」，顺序反了就永远数是 1。
   const isFirstMessage =
@@ -90,6 +104,12 @@ export async function POST(req: Request) {
     },
     onError: ({ error }) => {
       console.log('[chat] ❌ 出错', error);
+    },
+
+    tools: { weather },
+    stopWhen: stepCountIs(3), // ← 允许最多走 3 步
+    onStepFinish: ({ toolCalls }) => {
+      console.log('[tool] 模型申请调用：', JSON.stringify(toolCalls, null, 2));
     },
   });
 
