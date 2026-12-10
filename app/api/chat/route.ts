@@ -14,7 +14,8 @@ import { deepSeek } from '@ai-sdk/deepseek';
 import { z } from 'zod';
 
 const weather = tool({
-  description: '查询某个城市的当前天气',
+  description:
+    '【演示用】返回写死的假数据，永远是晴 18℃。凡是真实的天气问题，不要用它，改用 webSearch。',
   inputSchema: z.object({
     city: z.string().describe('城市名，例如 郑州'),
   }),
@@ -32,6 +33,63 @@ const countMyChats = tool({
     const total = await prisma.conversation.count();
     console.log('[tool] 真的执行了：countMyChats', total);
     return { total };
+  },
+});
+
+const webSearch = tool({
+  description:
+    '在互联网上搜索实时信息：新闻、天气、价格、最近发生的事。' +
+    '问题涉及"今天/最近/现在"或你不确定的事实时，先搜再答，答案里要带上链接。',
+  inputSchema: z.object({
+    query: z.string().describe('搜索词，用自然语言，例如 郑州今天天气'),
+  }),
+  execute: async ({ query }) => {
+    const started = Date.now();
+    const res = await fetch('https://api.bocha.cn/v1/web-search', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.BOCHA_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, count: 5, summary: true }),
+      // 卡住就快失败，别让用户干等（和 maxRetries 一个道理）
+      signal: AbortSignal.timeout(10000),
+    });
+
+    const data = (await res.json()) as {
+      code: number | string;
+      message?: string;
+      data?: {
+        webPages?: {
+          value?: {
+            name: string;
+            url: string;
+            snippet?: string;
+            summary?: string;
+          }[];
+        };
+      };
+    };
+
+    // ★ 成功是 code:200（数字），失败是 code:"403"（字符串）+ message
+    //   所以只认 === 200，别的全当失败。
+    if (data.code !== 200) {
+      console.log('[tool] 搜索失败', data.code, data.message);
+      throw new Error('搜索服务暂时不可用');
+    }
+
+    const list = data.data?.webPages?.value ?? [];
+    console.log(
+      `[tool] 搜到 ${list.length} 条，用时 ${Date.now() - started}ms`,
+    );
+
+    // ★ 只回「标题 + 链接 + 摘要」。整坨 JSON 塞回去 = 白花 token + 全是噪声
+    //   （siteIcon、isNavigational、isFamilyFriendly 模型根本不看）
+    return list.map((p) => ({
+      title: p.name,
+      url: p.url,
+      snippet: p.summary || p.snippet || '',
+    }));
   },
 });
 
@@ -117,7 +175,7 @@ export async function POST(req: Request) {
       console.log('[chat] ❌ 出错', error);
     },
 
-    tools: { weather, countMyChats },
+    tools: { weather, countMyChats, webSearch },
     stopWhen: stepCountIs(3), // ← 允许最多走 3 步
     onStepFinish: ({ toolCalls }) => {
       console.log('[tool] 模型申请调用：', JSON.stringify(toolCalls, null, 2));
