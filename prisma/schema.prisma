@@ -42,3 +42,13 @@ model Message {
 
   @@index([conversationId, createdAt])
 }
+
+// W11 第一天：只建一张表 —— 一段文本 + 它的向量。
+// 1024 是 bge-m3 的输出维度，写死在这里；换模型就得删列重来。
+model Chunk {
+  id        String   @id @default(cuid())
+  content   String
+  // ★ Prisma 能声明 vector，但不能当普通字段塞值 —— 写入和查询都得走 $queryRaw
+  embedding Unsupported("vector(1024)")?
+  createdAt DateTime @default(now())
+}
