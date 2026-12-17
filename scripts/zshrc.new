@@ -1,0 +1,19 @@
+
+. "$HOME/.local/bin/env"
+# 启用 fnm
+# eval "$(fnm env --use-on-cd --shell zsh)"   # 2026-12-17 停用：与 nvm 抢 PATH，导致按目录切版本不生效
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
+# Added by CodeBuddy CN - shell command
+export PATH="/Users/wangqiangdan/.codebuddy/bin:$PATH"
+
+# ---- 按目录自动切 node 版本（2026-12-17 加）----
+# 目录里有 .nvmrc 就用里面的版本；没有就用 nvm 默认（16）
+autoload -U add-zsh-hook
+_nvm_auto_use() {
+  [[ -f .nvmrc ]] && nvm use --silent >/dev/null 2>&1
+}
+add-zsh-hook chdir _nvm_auto_use
+_nvm_auto_use
