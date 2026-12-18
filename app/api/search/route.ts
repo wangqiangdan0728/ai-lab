@@ -21,7 +21,23 @@ async function embedOne(text: string): Promise<number[]> {
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get('q');
+  const mode = req.nextUrl.searchParams.get('mode') ?? 'vector';
   if (!q) return NextResponse.json({ error: '缺少 ?q=' }, { status: 400 });
+
+  // ===== 关键词通道：不调 embedding，纯字面 =====
+  if (mode === 'keyword') {
+    const rows = await prisma.$queryRaw<
+      { id: string; head: string; score: number }[]
+    >`
+      select id,
+             left(content, 80) as head,
+             word_similarity(${q}, content) as score
+      from "Chunk"
+      order by word_similarity(${q}, content) desc
+      limit 5
+    `;
+    return NextResponse.json({ mode, rows });
+  }
 
   const v = await embedOne(q);
 
